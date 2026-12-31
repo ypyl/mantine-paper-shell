@@ -1,0 +1,275 @@
+/* Sidebar */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 2px 2px 8px;
+}
+
+.rail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 100%;
+  padding: 2px 0 10px;
+}
+
+.railFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+  padding: 12px 0 0 2px;
+}
+
+.railItem,
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--paper-muted);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.railItem:hover,
+.themeToggle:hover {
+  background: var(--paper-hover-bg);
+  color: var(--paper-text);
+}
+
+.railItem[data-active] {
+  background: var(--paper-surface-hover);
+  color: var(--paper-text);
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px 0 9px;
+  border-radius: 8px;
+  color: var(--paper-muted);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.navItem:hover {
+  background: var(--paper-hover-bg);
+  color: var(--paper-text);
+}
+
+.navItem[data-active] {
+  background: var(--paper-surface-hover);
+  color: var(--paper-text);
+}
+
+.navItem svg {
+  flex: 0 0 auto;
+}
+
+.sidebarFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding: 20px 0 2px;
+}
+
+.installButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--paper-accent-border-soft);
+  border-radius: 10px;
+  background: var(--paper-accent-soft);
+  color: var(--paper-text);
+  text-align: left;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.installButton:hover {
+  border-color: var(--paper-accent-border);
+  background: var(--paper-accent-hover-bg);
+}
+
+.installButton svg {
+  flex: 0 0 auto;
+  color: var(--paper-accent);
+}
+
+.installText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.installHint {
+  color: var(--paper-muted);
+  font-size: 11px;
+  font-weight: 450;
+}
+
+/* Paper headers */
+
+.crumb {
+  min-width: 0;
+}
+
+.brandMark {
+  flex: 0 0 auto;
+  background: linear-gradient(145deg, #4a82ff, #2b5ad8);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%);
+}
+
+.crumbWorkspace {
+  color: var(--paper-muted);
+  white-space: nowrap;
+}
+
+.crumbSlash {
+  color: var(--paper-faint);
+}
+
+/* Placeholder views */
+
+.view {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.viewInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 36px 24px;
+}
+
+.viewIcon {
+  flex: 0 0 auto;
+  background: var(--paper-accent-soft);
+  color: var(--paper-accent);
+}
+
+.viewTitle {
+  margin: 16px 0 8px;
+  color: var(--paper-text);
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.viewText {
+  color: var(--paper-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.viewNote {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--paper-border-soft);
+  border-radius: 12px;
+  background: var(--paper-subtle-bg);
+}
+
+.viewNoteTitle {
+  color: var(--paper-faint);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.viewNoteText {
+  margin-top: 6px;
+  color: var(--paper-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+/* Inspector */
+
+.inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px;
+}
+
+.inspectorKicker {
+  color: var(--paper-faint);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.inspectorText {
+  max-width: 38em;
+  color: var(--paper-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+@media (max-width: 36em) {
+  .crumbWorkspace,
+  .crumbSlash {
+    display: none;
+  }
+
+  .viewInner {
+    padding: 28px 18px;
+  }
+
+  .viewTitle {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem,
+  .railItem,
+  .themeToggle,
+  .installButton {
+    transition: none;
+  }
+}

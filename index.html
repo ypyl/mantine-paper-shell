@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0f11" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      try {
+        var storedScheme = localStorage.getItem('mantine-color-scheme-value')
+        var scheme =
+          storedScheme === 'light' || storedScheme === 'dark' || storedScheme === 'auto'
+            ? storedScheme
+            : 'dark'
+        var computedScheme =
+          scheme === 'auto'
+            ? matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : scheme
+        document.documentElement.setAttribute('data-mantine-color-scheme', computedScheme)
+        document.documentElement.style.colorScheme = computedScheme
+        var themeMeta = document.querySelector('meta[name="theme-color"]')
+        if (themeMeta) {
+          themeMeta.setAttribute('content', computedScheme === 'light' ? '#eceef2' : '#0e0f11')
+        }
+      } catch (error) {}
+    </script>
+    <meta name="application-name" content="Mantine Paper Shell" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Paper Shell" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta
+      name="description"
+      content="A Mantine AppShell workspace with paper panels and a resizable, closable right paper."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Mantine Paper Shell</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
